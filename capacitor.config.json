@@ -1,0 +1,17 @@
+{
+  "appId": "com.ktus4ece.studyhub",
+  "appName": "KTU S4 ECE Hub",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0B0F19"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#0B0F19",
+      "launchAutoHide": true,
+      "launchShowDuration": 300,
+      "showSpinner": false
+    }
+  }
+}

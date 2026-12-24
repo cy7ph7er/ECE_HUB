@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#13223D" />
+      <stop offset="55%" stop-color="#0B0F19" />
+      <stop offset="100%" stop-color="#070A12" />
+    </radialGradient>
+    <radialGradient id="cyanHalo" cx="28%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="violetHalo" cx="76%" cy="78%" r="45%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentGrad" gradientUnits="userSpaceOnUse" x1="88" y1="88" x2="424" y2="424">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="waveGrad" gradientUnits="userSpaceOnUse" x1="154" y1="256" x2="358" y2="256">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="55%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Dark Engineering Tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <rect width="512" height="512" rx="112" fill="url(#cyanHalo)" />
+  <rect width="512" height="512" rx="112" fill="url(#violetHalo)" />
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="url(#accentGrad)" stroke-opacity="0.35" stroke-width="3" />
+
+  <!-- Subtle PCB Trace Lines -->
+  <g stroke="#06B6D4" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M58 140h54l22 22" />
+    <path d="M454 140h-54l-22 22" />
+    <path d="M58 372h54l22-22" />
+    <path d="M454 372h-54l-22-22" />
+  </g>
+  <g fill="#8B5CF6" fill-opacity="0.45">
+    <circle cx="58" cy="140" r="6" />
+    <circle cx="454" cy="140" r="6" />
+    <circle cx="58" cy="372" r="6" />
+    <circle cx="454" cy="372" r="6" />
+  </g>
+
+  <!-- Microchip Pins (Top, Bottom, Left, Right) -->
+  <g stroke="url(#accentGrad)" stroke-width="11" stroke-linecap="round" opacity="0.9">
+    <!-- Top pins -->
+    <line x1="196" y1="88" x2="196" y2="124" />
+    <line x1="256" y1="88" x2="256" y2="124" />
+    <line x1="316" y1="88" x2="316" y2="124" />
+    <!-- Bottom pins -->
+    <line x1="196" y1="388" x2="196" y2="424" />
+    <line x1="256" y1="388" x2="256" y2="424" />
+    <line x1="316" y1="388" x2="316" y2="424" />
+    <!-- Left pins -->
+    <line x1="88" y1="196" x2="124" y2="196" />
+    <line x1="88" y1="256" x2="124" y2="256" />
+    <line x1="88" y1="316" x2="124" y2="316" />
+    <!-- Right pins -->
+    <line x1="388" y1="196" x2="424" y2="196" />
+    <line x1="388" y1="256" x2="424" y2="256" />
+    <line x1="388" y1="316" x2="424" y2="316" />
+  </g>
+
+  <!-- Microchip Package Body -->
+  <rect x="128" y="128" width="256" height="256" rx="44" fill="#0F172A" stroke="url(#accentGrad)" stroke-width="12" />
+  <rect x="150" y="150" width="212" height="212" rx="28" fill="#0B0F19" stroke="#1F2937" stroke-width="3" />
+
+  <!-- Subtle Oscilloscope Grid Inside Core -->
+  <g stroke="#1E293B" stroke-width="2" opacity="0.7">
+    <line x1="158" y1="256" x2="354" y2="256" />
+    <line x1="204" y1="158" x2="204" y2="354" />
+    <line x1="256" y1="158" x2="256" y2="354" />
+    <line x1="308" y1="158" x2="308" y2="354" />
+  </g>
+
+  <!-- Glowing Sine / Circuit Pulse Wave -->
+  <path
+    d="M154 256 H184 L204 202 L236 308 L266 184 L294 294 L318 238 L334 256 H358"
+    fill="none"
+    stroke="url(#waveGrad)"
+    stroke-width="15"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glowSoft)"
+  />
+
+  <!-- Pin 1 Dot Indicator -->
+  <circle cx="176" cy="176" r="8" fill="#06B6D4" />
+
+  <!-- Subtle S4 Motif -->
+  <text
+    x="256"
+    y="344"
+    text-anchor="middle"
+    font-family="Inter, Segoe UI, Arial, sans-serif"
+    font-size="34"
+    font-weight="800"
+    letter-spacing="5"
+    fill="#E2E8F0"
+    opacity="0.92"
+  >S4 ECE</text>
+</svg>

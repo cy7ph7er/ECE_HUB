@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+www/
+
+# Signing keys & secrets (NEVER commit!)
+*.jks
+*.keystore
+android/app/release.keystore
+.env
+.env.*
+local.properties
+
+# Android / Gradle caches & builds
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

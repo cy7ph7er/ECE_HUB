@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="KTU S4 ECE Hub (2024 Scheme) — Interactive syllabus tracker, curated YouTube playlists, notes, PYQs, exam tips, personal scratchpad, Pomodoro timer, and exam countdown." />
+  <meta name="theme-color" content="#0B0F19" />
+  <title>KTU S4 ECE Hub (2024 Scheme)</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Critical inline background to prevent any white flash before styles.css loads */
+    html, body {
+      background-color: #0B0F19;
+      margin: 0;
+    }
+    body.splash-active {
+      overflow: hidden;
+    }
+    #launch-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #0B0F19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #launch-splash[hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="splash-active">
+  <!-- Full-Screen Oscilloscope Launch Splash (~1.75s, once per session, tap to skip) -->
+  <div id="launch-splash" class="launch-splash" role="presentation" aria-label="Launching KTU S4 ECE Hub" tabindex="-1">
+    <div class="splash-grid-bg" aria-hidden="true"></div>
+    <div class="splash-radial-glow" aria-hidden="true"></div>
+
+    <div class="splash-stage">
+      <!-- Circuit Microchip + Oscilloscope SVG Emblem -->
+      <div class="splash-emblem-wrap" aria-hidden="true">
+        <svg class="splash-emblem-svg" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="spChipGrad" gradientUnits="userSpaceOnUse" x1="36" y1="36" x2="224" y2="224">
+              <stop offset="0%" stop-color="#06B6D4" />
+              <stop offset="55%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+            <linearGradient id="spWaveGrad" gradientUnits="userSpaceOnUse" x1="68" y1="130" x2="192" y2="130">
+              <stop offset="0%" stop-color="#06B6D4" />
+              <stop offset="52%" stop-color="#22D3EE" />
+              <stop offset="100%" stop-color="#8B5CF6" />
+            </linearGradient>
+          </defs>
+
+          <!-- Faint outer circuit traces -->
+          <g class="splash-traces" stroke="#06B6D4" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round">
+            <path class="draw-pin" d="M18 68h28l14 14" pathLength="1" />
+            <path class="draw-pin" d="M242 68h-28l-14 14" pathLength="1" />
+            <path class="draw-pin" d="M18 192h28l14-14" pathLength="1" />
+            <path class="draw-pin" d="M242 192h-28l-14-14" pathLength="1" />
+          </g>
+          <g class="splash-trace-pads" fill="#8B5CF6">
+            <circle cx="18" cy="68" r="3.5" />
+            <circle cx="242" cy="68" r="3.5" />
+            <circle cx="18" cy="192" r="3.5" />
+            <circle cx="242" cy="192" r="3.5" />
+          </g>
+
+          <!-- 12 Microchip Pins (Stage 1 Line-Draw) -->
+          <g class="splash-pins" stroke="url(#spChipGrad)" stroke-width="5.5" stroke-linecap="round">
+            <line class="draw-pin" x1="100" y1="36" x2="100" y2="58" pathLength="1" />
+            <line class="draw-pin" x1="130" y1="36" x2="130" y2="58" pathLength="1" />
+            <line class="draw-pin" x1="160" y1="36" x2="160" y2="58" pathLength="1" />
+            <line class="draw-pin" x1="100" y1="202" x2="100" y2="224" pathLength="1" />
+            <line class="draw-pin" x1="130" y1="202" x2="130" y2="224" pathLength="1" />
+            <line class="draw-pin" x1="160" y1="202" x2="160" y2="224" pathLength="1" />
+            <line class="draw-pin" x1="36" y1="100" x2="58" y2="100" pathLength="1" />
+            <line class="draw-pin" x1="36" y1="130" x2="58" y2="130" pathLength="1" />
+            <line class="draw-pin" x1="36" y1="160" x2="58" y2="160" pathLength="1" />
+            <line class="draw-pin" x1="202" y1="100" x2="224" y2="100" pathLength="1" />
+            <line class="draw-pin" x1="202" y1="130" x2="224" y2="130" pathLength="1" />
+            <line class="draw-pin" x1="202" y1="160" x2="224" y2="160" pathLength="1" />
+          </g>
+
+          <!-- Microchip Outer Frame (Stage 1 Line-Draw) -->
+          <rect
+            class="splash-chip-fill"
+            x="60" y="60" width="140" height="140" rx="24"
+            fill="#0F172A"
+          />
+          <rect
+            class="draw-chip"
+            x="60" y="60" width="140" height="140" rx="24"
+            stroke="url(#spChipGrad)" stroke-width="5.5"
+            pathLength="1"
+          />
+          <rect
+            class="splash-inner-die"
+            x="72" y="72" width="116" height="116" rx="16"
+            fill="#0B0F19" stroke="#1F2937" stroke-width="1.5"
+          />
+
+          <!-- Faint Oscilloscope Grid -->
+          <g class="splash-scope-grid" stroke="#1E293B" stroke-width="1">
+            <line x1="76" y1="130" x2="184" y2="130" />
+            <line x1="103" y1="76" x2="103" y2="184" />
+            <line x1="130" y1="76" x2="130" y2="184" />
+            <line x1="157" y1="76" x2="157" y2="184" />
+          </g>
+
+          <!-- Oscilloscope Signal Sweep (Stage 2) -->
+          <path
+            class="draw-wave"
+            d="M68 130 H88 L100 98 L118 164 L135 88 L153 156 L167 118 L176 130 H192"
+            stroke="url(#spWaveGrad)"
+            stroke-width="6.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="1"
+          />
+
+          <!-- Pin 1 Glow Dot -->
+          <circle class="splash-pin1-dot" cx="85" cy="85" r="4" fill="#06B6D4" />
+        </svg>
+      </div>
+
+      <!-- Typography & Progress Bar (Stage 3) -->
+      <div class="splash-copy">
+        <div class="splash-brand-title">KTU S4 ECE HUB</div>
+        <div class="splash-brand-sub mono">2024 SCHEME // ECE STUDY OS</div>
+        <div class="splash-progress-track" aria-hidden="true">
+          <div class="splash-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="splash-watermark mono" aria-hidden="true">BUILT BY CYPHER</div>
+    <div class="splash-skip-hint mono" aria-hidden="true">TAP ANYWHERE TO SKIP</div>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('ktu_s4_splash_shown') === '1') {
+          var s = document.getElementById('launch-splash');
+          if (s) s.hidden = true;
+          document.body.classList.remove('splash-active');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="bg-glow" aria-hidden="true">
+    <span class="aurora-orb aurora-cyan"></span>
+    <span class="aurora-orb aurora-indigo"></span>
+    <span class="aurora-orb aurora-violet"></span>
+  </div>
+
+  <!-- Top Sticky Liquid Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Overview Dashboard">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3.5l2.5-6.5 4 13 3-7.5 1.8 1H22" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">KTU S4 ECE Hub</span>
+          <span class="brand-badge">2024 Scheme</span>
+        </span>
+      </button>
+
+      <!-- Global Real-Time Search (inline on desktop, expandable liquid-glass overlay on mobile) -->
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-input-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="globalSearchInput"
+            placeholder="Search subjects, codes, modules, or topics..."
+            autocomplete="off"
+            aria-label="Search subjects, course codes, modules, and syllabus topics"
+            aria-controls="searchResultsDropdown"
+            aria-expanded="false"
+          />
+          <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="search-close-mobile-btn" id="mobileSearchCloseBtn" aria-label="Close search">Done</button>
+        </div>
+
+        <div class="search-results-dropdown" id="searchResultsDropdown" role="listbox" hidden></div>
+      </div>
+
+      <!-- Compact Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn search-toggle-mobile-btn" id="mobileSearchToggleBtn" title="Search" aria-label="Open search" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn header-action-btn sync-header-btn" id="openSyncModalBtn" title="Account &amp; Cloud Sync (Local Only)" aria-label="Account and Cloud Sync">
+          <span class="sync-dot local" id="syncStatusDot" aria-hidden="true"></span>
+          <span class="sync-status-label" id="syncStatusLabel">Account</span>
+        </button>
+
+        <div class="more-menu-wrap" id="moreMenuWrap">
+          <button type="button" class="icon-btn" id="moreMenuBtn" title="More &amp; Settings" aria-label="More options and settings" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5" r="2" />
+              <circle cx="12" cy="12" r="2" />
+              <circle cx="12" cy="19" r="2" />
+            </svg>
+          </button>
+
+          <div class="more-menu-popover" id="moreMenuPopover" role="menu" hidden>
+            <button type="button" class="more-menu-item" id="themeToggleBtn" role="menuitem">
+              <span class="more-menu-icon">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </span>
+              <span id="themeToggleLabel">Switch to Light Mode</span>
+            </button>
+            <button type="button" class="more-menu-item" id="openDataModalBtn" role="menuitem">
+              <span class="more-menu-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </span>
+              <span>Export / Import JSON</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- OVERVIEW DASHBOARD VIEW -->
+    <section id="dashboardView" class="view view-active" aria-label="Semester Overview Dashboard">
+      <!-- Hero Progress Summary -->
+      <div class="dashboard-hero">
+        <div class="hero-progress-card">
+          <div class="progress-ring-wrap" aria-hidden="true">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06B6D4" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-track" cx="60" cy="60" r="50" />
+              <circle class="progress-ring-fill" id="semesterRingFill" cx="60" cy="60" r="50" />
+            </svg>
+            <div class="progress-ring-center">
+              <span class="ring-percent" id="semesterPercent">0%</span>
+              <span class="ring-sub">Complete</span>
+            </div>
+          </div>
+
+          <div class="hero-stats-content">
+            <p class="hero-eyebrow">B.Tech Electronics &amp; Communication Engineering · S4</p>
+            <h1 class="hero-title">Semester 4 Study Command Center</h1>
+            <p class="hero-subtitle">
+              Track every syllabus topic, lab experiment, video playlist, high-yield exam tip, and personal revision note across all 8 subjects.
+            </p>
+
+            <div class="hero-metrics">
+              <div class="metric-pill">
+                <span class="metric-value mono" id="metricTopics">0 / 0</span>
+                <span class="metric-label">Topics Done</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-value mono" id="metricModules">0 / 0</span>
+                <span class="metric-label">Modules Cleared</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-value mono" id="metricCredits">24</span>
+                <span class="metric-label">Total Credits</span>
+              </div>
+              <div class="metric-pill">
+                <span class="metric-value mono" id="metricSubjects">8</span>
+                <span class="metric-label">Subjects &amp; Labs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Countdown Peek Card -->
+        <button type="button" class="hero-countdown-card" id="heroCountdownBtn" aria-label="Open Study Tools and Exam Countdown">
+          <div class="countdown-card-top">
+            <span class="countdown-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              Exam Countdown
+            </span>
+            <span class="countdown-edit-hint">Edit &amp; Timer →</span>
+          </div>
+          <div class="countdown-main-num mono" id="heroCountdownDays">--d</div>
+          <div class="countdown-label" id="heroCountdownLabel">KTU S4 ESE Exams</div>
+          <div class="countdown-mini-meta mono" id="heroCountdownSub">--h --m remaining</div>
+        </button>
+      </div>
+
+      <!-- Universal Free KTU Portals Bar -->
+      <div class="portals-bar" aria-label="Universal Free KTU Portals">
+        <span class="portals-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          Free Portals
+        </span>
+        <div class="portals-pills" id="portalsPills"></div>
+      </div>
+
+      <!-- Today's Classes Live Card -->
+      <section class="today-classes-card" id="todayClassesCard" aria-label="Today's Classes Schedule">
+        <div class="today-card-header">
+          <div class="today-card-title-group">
+            <div class="today-eyebrow-row">
+              <span class="today-eyebrow">Semester IV B · Live Schedule</span>
+              <span class="today-status-pill" id="todayStatusBadge">Today</span>
+            </div>
+            <h2 class="today-title" id="todayClassesHeading">Today's Classes</h2>
+          </div>
+
+          <div class="today-header-actions">
+            <div class="today-day-pills" id="todayDayPills" role="tablist" aria-label="Select weekday schedule"></div>
+            <button type="button" class="icon-btn header-action-btn" id="dashEditTimingsBtn" title="Edit Period Timings" aria-label="Edit Period Timings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span class="action-label">Edit Timings</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="viewFullTimetableBtn">Full Timetable →</button>
+          </div>
+        </div>
+
+        <div class="today-slots-grid" id="todaySlotsGrid"></div>
+      </section>
+
+      <!-- Filter Chips & Section Header -->
+      <div class="grid-toolbar">
+        <div class="grid-heading">
+          <h2>Subjects &amp; Labs</h2>
+          <span class="grid-count mono" id="visibleSubjectCount">8 shown</span>
+        </div>
+        <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter subjects by category"></div>
+      </div>
+
+      <!-- Interactive Subject Cards Grid -->
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </section>
+
+    <!-- SUBJECT DEEP-DIVE VIEW -->
+    <section id="subjectView" class="view" aria-label="Subject Deep-Dive View" hidden>
+      <!-- Top Back & Switcher Bar -->
+      <div class="subject-nav-bar">
+        <button type="button" class="back-btn" id="backToDashboardBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          Dashboard
+        </button>
+
+        <nav class="subject-switcher" id="subjectSwitcher" aria-label="Switch subject"></nav>
+      </div>
+
+      <!-- Subject Header Card -->
+      <div class="subject-header-card" id="subjectHeaderCard"></div>
+
+      <!-- Module Tabs Bar -->
+      <div class="module-tabs-bar" id="moduleTabsBar" role="tablist" aria-label="Subject Modules"></div>
+
+      <!-- Active Module Panel -->
+      <div class="module-panel" id="modulePanel" role="tabpanel"></div>
+    </section>
+
+    <!-- TIMETABLE & CLASS TRACKER VIEW -->
+    <section id="timetableView" class="view" aria-label="Semester IV B Timetable and Attendance Tracker" hidden>
+      <div class="tt-header-card">
+        <div class="tt-header-top">
+          <div>
+            <div class="sh-badges">
+              <span class="course-code-badge">SEMESTER IV B</span>
+              <span class="category-badge cat-core">Mon – Fri · 6 Periods</span>
+              <span class="today-status-pill" id="ttLiveClockPill">--:--</span>
+            </div>
+            <h1 class="sh-title" style="margin-bottom:4px;">Weekly Timetable &amp; Class Tracker</h1>
+            <p class="muted-text">Click any subject cell to open its Study Hub modules. Mark attendance daily to track your 75% KTU eligibility threshold.</p>
+          </div>
+
+          <div class="tt-top-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="ttEditScheduleBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              Edit Timetable
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="ttEditTimingsBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              Edit Timings
+            </button>
+          </div>
+        </div>
+
+        <div class="tt-controls-row">
+          <div class="tt-control-group">
+            <span class="tt-control-label">Lab Batch</span>
+            <div class="segmented-control" id="labBatchControl" role="group" aria-label="Select Lab Batch">
+              <button type="button" class="seg-btn" data-lab-batch="both">Both</button>
+              <button type="button" class="seg-btn" data-lab-batch="batch1">Batch 1: Wed LIC · Thu MC</button>
+              <button type="button" class="seg-btn" data-lab-batch="batch2">Batch 2: Wed MC · Thu LIC</button>
+            </div>
+          </div>
+
+          <div class="tt-control-group">
+            <span class="tt-control-label">M/H Slots</span>
+            <button type="button" class="mh-toggle-btn" id="mhModeToggleBtn" aria-pressed="false">
+              <span class="mh-dot" aria-hidden="true"></span>
+              <span id="mhModeToggleLabel">Honours: Linear Algebra for Communication</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Weekly Timetable Grid -->
+      <div class="tt-grid-card">
+        <div class="tt-desktop-wrap" id="ttDesktopGrid"></div>
+
+        <!-- Mobile Day-Tab Card List -->
+        <div class="tt-mobile-wrap" id="ttMobileWrap">
+          <div class="tt-mobile-tabs" id="ttMobileTabs" role="tablist" aria-label="Select weekday"></div>
+          <div class="tt-mobile-list" id="ttMobileList"></div>
+        </div>
+      </div>
+
+      <!-- Daily Class Tracker & Attendance Overview -->
+      <div class="attendance-grid">
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <div class="panel-card-eyebrow">Daily Log</div>
+              <h2 class="panel-card-title" id="trackTodayTitle">Track Today's Classes</h2>
+            </div>
+            <div class="track-date-wrap">
+              <input type="date" id="attendanceDateInput" class="form-input track-date-input" aria-label="Select date to log attendance" />
+            </div>
+          </div>
+          <p class="muted-text" style="margin-bottom:12px;font-size:0.82rem;">Click <strong>✓</strong> Attended, <strong>✕</strong> Missed, or <strong>—</strong> Free/No Class for each period.</p>
+          <div class="track-slots-list" id="trackSlotsList"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card-header">
+            <div>
+              <div class="panel-card-eyebrow">Eligibility Check</div>
+              <h2 class="panel-card-title">Subject Attendance %</h2>
+            </div>
+            <span class="grid-count mono" id="overallAttendancePill">No logs yet</span>
+          </div>
+          <div class="attendance-summary-list" id="attendanceSummaryList"></div>
+          <p class="notes-hint" style="margin-top:12px;">
+            KTU requires ≥ 75% attendance. <span class="att-legend-ok">≥ 80% safe</span> · <span class="att-legend-warn">75–79% borderline</span> · <span class="att-legend-low">&lt; 75% low</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>KTU S4 ECE Hub (2024 Scheme) · Built by Cypher · Syncs across devices</span>
+      <span class="footer-links">
+        <button type="button" class="footer-link-btn" id="footerBackupBtn">Export / Import JSON</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" id="footerToolsBtn">Pomodoro &amp; Countdown</button>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Video Preview Embed Modal -->
+  <div class="modal-backdrop" id="videoModal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-video" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow" id="videoModalChannel">YouTube Preview</span>
+          <h3 class="modal-title" id="videoModalTitle">Video Playlist</h3>
+        </div>
+        <div class="modal-header-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="videoModalExternalLink">
+            Open on YouTube
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+          <button type="button" class="icon-btn modal-close-btn" data-close-modal="videoModal" aria-label="Close video preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="video-embed-frame" id="videoEmbedContainer"></div>
+      <p class="video-embed-hint">
+        If a playlist disables inline embedding, click <strong>Open on YouTube</strong> above to watch directly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Textbook / Course Info Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow mono" id="infoModalCode">COURSE</span>
+          <h3 class="modal-title" id="infoModalTitle">Recommended Textbook &amp; Info</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="infoModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Full Interactive Timetable Editor Modal -->
+  <div class="modal-backdrop" id="timetableEditorModal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-tt-editor" role="dialog" aria-modal="true" aria-labelledby="ttEditorModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">Cloud-Synced Schedule</span>
+          <h3 class="modal-title" id="ttEditorModalTitle">Edit Weekly Timetable</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="timetableEditorModal" aria-label="Close timetable editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="ttEditorBody">
+        <div class="tt-editor-topbar">
+          <div class="tt-editor-day-tabs" id="ttEditorDayTabs" role="tablist" aria-label="Select day to edit"></div>
+          <label class="tt-sat-toggle">
+            <input type="checkbox" id="ttEnableSatCheckbox" />
+            <span>Include SAT</span>
+          </label>
+        </div>
+
+        <div class="tt-editor-budget-row">
+          <span class="muted-text" id="ttEditorBudgetText">6 / 6 periods assigned</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="ttEditorAddSlotBtn">+ Add Slot</button>
+        </div>
+
+        <div class="tt-editor-slots" id="ttEditorSlotsList"></div>
+
+        <div class="tt-editor-error" id="ttEditorError" hidden></div>
+
+        <div class="btn-row tt-editor-footer">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="ttEditorResetBtn">Reset to Default S4 ECE-B</button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" data-close-modal="timetableEditorModal">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" id="ttEditorSaveBtn">Save Timetable</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Period Timings Modal -->
+  <div class="modal-backdrop" id="timingsModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="timingsModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">Semester IV B · Schedule</span>
+          <h3 class="modal-title" id="timingsModalTitle">Edit Period Timings</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="timingsModal" aria-label="Close timings modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <form class="modal-body" id="timingsForm">
+        <p class="muted-text" style="margin-bottom:14px;">Customize your college period start &amp; end times. Changes update the live indicator on both Dashboard and Timetable.</p>
+        <div class="timings-form-rows" id="timingsFormRows"></div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:18px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="resetTimingsBtn">Reset Defaults</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Timings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account / Cross-Device Cloud Sync Modal -->
+  <div class="modal-backdrop" id="syncModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">Cross-Device Cloud Sync</span>
+          <h3 class="modal-title" id="syncModalTitle">Account &amp; Sync</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="syncModal" aria-label="Close account modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="syncModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Export / Import Progress JSON Modal -->
+  <div class="modal-backdrop" id="dataModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow">LocalStorage Backup</span>
+          <h3 class="modal-title" id="dataModalTitle">Export / Import Progress</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="dataModal" aria-label="Close backup modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body data-modal-body">
+        <div class="backup-summary" id="backupSummary"></div>
+
+        <div class="backup-section">
+          <h4>Export Progress</h4>
+          <p class="muted-text">Download a JSON snapshot of all checked topics, personal notes, custom links, theme preference, and exam countdown date.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download JSON Backup
+            </button>
+            <button type="button" class="btn btn-secondary" id="copyJsonBtn">Copy JSON</button>
+          </div>
+        </div>
+
+        <div class="backup-section">
+          <h4>Import Progress</h4>
+          <p class="muted-text">Restore from a previously exported JSON file. This replaces your current saved progress with the file contents.</p>
+          <label class="file-dropzone" for="importJsonInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Click to choose a <strong>.json</strong> backup file</span>
+            <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+          </label>
+        </div>
+
+        <div class="backup-section danger-zone">
+          <div>
+            <h4>Reset All Progress</h4>
+            <p class="muted-text">Clear all checked topics, notes, and custom links from this browser.</p>
+          </div>
+          <button type="button" class="btn btn-danger-outline" id="resetAllDataBtn">Reset Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Study Tools Drawer -->
+  <aside class="tools-widget" id="toolsWidget" aria-label="Study Tools">
+    <div class="tools-drawer" id="toolsDrawer" hidden>
+      <div class="tools-drawer-header">
+        <div class="tools-tabs" role="tablist">
+          <button type="button" class="tools-tab active" data-tools-tab="pomodoro" role="tab" aria-selected="true">Pomodoro</button>
+          <button type="button" class="tools-tab" data-tools-tab="countdown" role="tab" aria-selected="false">Countdown</button>
+        </div>
+        <button type="button" class="icon-btn icon-btn-sm" id="closeToolsDrawerBtn" aria-label="Close Study Tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pomodoro Panel -->
+      <div class="tools-panel active" id="pomodoroPanel" role="tabpanel">
+        <div class="pomo-modes">
+          <button type="button" class="pomo-mode-btn active" data-mode="focus" data-minutes="25">Focus 25m</button>
+          <button type="button" class="pomo-mode-btn" data-mode="short" data-minutes="5">Break 5m</button>
+          <button type="button" class="pomo-mode-btn" data-mode="long" data-minutes="15">Long 15m</button>
+        </div>
+
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="pomo-ring-track" cx="60" cy="60" r="52" />
+            <circle class="pomo-ring-fill" id="pomoRingFill" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="pomo-time-center">
+            <span class="pomo-time mono" id="pomoTimeDisplay">25:00</span>
+            <span class="pomo-state" id="pomoStateLabel">Focus Session</span>
+          </div>
+        </div>
+
+        <div class="pomo-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="pomoStartPauseBtn">Start</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pomoResetBtn">Reset</button>
+          <button type="button" class="icon-btn icon-btn-sm" id="pomoSoundToggle" title="Toggle Completion Chime" aria-label="Toggle Completion Chime">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="pomoSoundIcon">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="pomo-footer">
+          <span>Completed Focus Sessions</span>
+          <strong class="mono" id="pomoSessionCount">0</strong>
+        </div>
+      </div>
+
+      <!-- Exam Countdown Panel -->
+      <div class="tools-panel" id="countdownPanel" role="tabpanel" hidden>
+        <div class="countdown-live-grid">
+          <div class="cd-box"><span class="cd-val mono" id="cdDays">--</span><span class="cd-unit">Days</span></div>
+          <div class="cd-box"><span class="cd-val mono" id="cdHours">--</span><span class="cd-unit">Hrs</span></div>
+          <div class="cd-box"><span class="cd-val mono" id="cdMinutes">--</span><span class="cd-unit">Min</span></div>
+          <div class="cd-box"><span class="cd-val mono" id="cdSeconds">--</span><span class="cd-unit">Sec</span></div>
+        </div>
+
+        <form class="countdown-form" id="countdownForm">
+          <div class="form-field">
+            <label for="examTitleInput">Exam Label</label>
+            <input type="text" id="examTitleInput" maxlength="40" placeholder="KTU S4 ESE Exams" />
+          </div>
+          <div class="form-field">
+            <label for="examDateInput">Target Date &amp; Time</label>
+            <input type="datetime-local" id="examDateInput" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm full-width">Save Exam Date</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="floating-dock-shell" id="floatingDockShell">
+      <nav class="liquid-bottom-dock" id="bottomDock" aria-label="Primary navigation" data-active-index="0">
+        <span class="dock-liquid-thumb" id="dockLiquidThumb" aria-hidden="true"></span>
+        <button type="button" class="dock-tab active" id="dockDashboardBtn" data-dock-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8" />
+            <rect x="14" y="3" width="7" height="7" rx="1.8" />
+            <rect x="14" y="14" width="7" height="7" rx="1.8" />
+            <rect x="3" y="14" width="7" height="7" rx="1.8" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="dock-tab" id="dockTimetableBtn" data-dock-view="timetable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2.5" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <line x1="9" y1="14" x2="9" y2="18" />
+            <line x1="15" y1="14" x2="15" y2="18" />
+          </svg>
+          <span>Timetable</span>
+        </button>
+      </nav>
+
+      <button type="button" class="tools-orb" id="toolsFabBtn" aria-expanded="false" aria-controls="toolsDrawer" title="Study Tools (Pomodoro &amp; Countdown)" aria-label="Open Study Tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 15" />
+        </svg>
+        <span class="tools-orb-timer mono" id="toolsFabLabel" hidden>25:00</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

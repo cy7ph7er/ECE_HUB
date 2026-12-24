@@ -1,0 +1,8 @@
+name = "ktu-s4-ece-sync-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Do NOT put secrets in this file! Set them using:
+#   npx wrangler secret put UPSTASH_REDIS_REST_URL
+#   npx wrangler secret put UPSTASH_REDIS_REST_TOKEN
+#   npx wrangler secret put JWT_SECRET
