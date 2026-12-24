@@ -1,14 +1,36 @@
 apply plugin: 'com.android.application'
 
+def safeEnv = { String name, String fallback = "" ->
+    def raw = System.getenv(name)
+    def trimmed = raw != null ? raw.trim() : ""
+    return trimmed ? trimmed : fallback
+}
+
+def safeIntEnv = { String name, int fallback = 1 ->
+    def raw = safeEnv(name, "")
+    if (raw.isInteger()) {
+        def parsed = raw.toInteger()
+        return parsed > 0 ? parsed : fallback
+    }
+    return fallback
+}
+
+def resolveExtInt = { String key, int fallback ->
+    if (rootProject.ext.has(key) && rootProject.ext.get(key) != null) {
+        return rootProject.ext.get(key).toInteger()
+    }
+    return fallback
+}
+
 android {
     namespace "com.ktus4ece.studyhub"
-    compileSdk rootProject.ext.compileSdkVersion
+    compileSdk resolveExtInt("compileSdkVersion", 35)
     defaultConfig {
         applicationId "com.ktus4ece.studyhub"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
-        versionName (System.getenv("VERSION_NAME") ?: "1.0.0")
+        minSdkVersion resolveExtInt("minSdkVersion", 23)
+        targetSdkVersion resolveExtInt("targetSdkVersion", 35)
+        versionCode = safeIntEnv("VERSION_CODE", 1)
+        versionName = safeEnv("VERSION_NAME", "1.0.0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -18,15 +40,18 @@ android {
     }
     signingConfigs {
         release {
-            def ksPath = System.getenv("KEYSTORE_PATH")
-            def ksPass = System.getenv("KEYSTORE_PASSWORD")
-            def kAlias = System.getenv("KEY_ALIAS")
-            def kPass = System.getenv("KEY_PASSWORD")
-            if (ksPath && ksPass && kAlias && kPass && file(ksPath).exists()) {
-                storeFile file(ksPath)
-                storePassword ksPass
-                keyAlias kAlias
-                keyPassword kPass
+            def ksPath = safeEnv("KEYSTORE_PATH", "")
+            def ksPass = safeEnv("KEYSTORE_PASSWORD", "")
+            def kAlias = safeEnv("KEY_ALIAS", "")
+            def kPass = safeEnv("KEY_PASSWORD", "")
+            if (ksPath && ksPass && kAlias && kPass) {
+                def ksFile = file(ksPath)
+                if (ksFile.exists()) {
+                    storeFile ksFile
+                    storePassword ksPass
+                    keyAlias kAlias
+                    keyPassword kPass
+                }
             }
         }
     }
