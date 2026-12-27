@@ -29,8 +29,8 @@ android {
         applicationId "com.ktus4ece.studyhub"
         minSdkVersion resolveExtInt("minSdkVersion", 23)
         targetSdkVersion resolveExtInt("targetSdkVersion", 35)
-        versionCode = safeIntEnv("VERSION_CODE", 1)
-        versionName = safeEnv("VERSION_NAME", "1.0.0")
+        versionCode = safeIntEnv("VERSION_CODE", 2)
+        versionName = safeEnv("VERSION_NAME", "1.0.1")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

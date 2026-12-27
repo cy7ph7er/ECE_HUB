@@ -111,6 +111,7 @@
 
   let state = loadState();
   let currentView = "dashboard";
+  let lastParentView = "dashboard";
   let currentSubjectCode = null;
   let currentModuleNum = 1;
   let scratchpadMode = "edit"; // 'edit' | 'preview'
@@ -1453,6 +1454,9 @@
     if (!subject) {
       showDashboard(updateHash);
       return;
+    }
+    if (currentView === "dashboard" || currentView === "timetable") {
+      lastParentView = currentView;
     }
     currentView = "subject";
     currentSubjectCode = subject.code;
@@ -3016,6 +3020,153 @@
 
     // Hash change listener
     window.addEventListener("hashchange", handleInitialHash);
+
+    // Hardware back button listener lifecycle cleanup
+    window.addEventListener("beforeunload", cleanupHardwareBackButton);
+    window.addEventListener("pagehide", cleanupHardwareBackButton);
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) setupHardwareBackButton();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Android Hardware Back Button Handler (@capacitor/app)
+     Priority:
+       1. Close any open modal, popup, edit sheet, search overlay, menu, or drawer
+       2. Navigate back from nested subject detail screen to previous view
+       3. Switch from any secondary bottom-nav tab (e.g. Timetable) to Dashboard
+       4. On root Dashboard: double-back within 2s to exit via App.exitApp()
+     -------------------------------------------------------------------------- */
+  let lastBackPressAt = 0;
+  let backButtonListenerHandle = null;
+  let backButtonDisposed = false;
+  let backButtonSetupActive = false;
+
+  function getCapacitorAppPlugin() {
+    const cap = window.Capacitor;
+    if (!cap || !cap.Plugins || !cap.Plugins.App) return null;
+    if (typeof cap.isNativePlatform === "function" && !cap.isNativePlatform()) {
+      return null;
+    }
+    return cap.Plugins.App;
+  }
+
+  function handleHardwareBackButton() {
+    const capApp = getCapacitorAppPlugin();
+
+    // If launch splash is still visible, dismiss it instead of exiting
+    const splash = document.getElementById("launch-splash");
+    if (splash && !splash.hidden) {
+      lastBackPressAt = 0;
+      splash.click();
+      return;
+    }
+
+    // 1. Close topmost open modal / edit sheet
+    const openModals = Array.from(document.querySelectorAll(".modal-backdrop")).filter((m) => !m.hidden);
+    if (openModals.length > 0) {
+      lastBackPressAt = 0;
+      closeModal(openModals[openModals.length - 1]);
+      return;
+    }
+
+    // 1b. Close mobile search overlay
+    if (el.siteHeader && el.siteHeader.classList.contains("search-open")) {
+      lastBackPressAt = 0;
+      closeSearchDropdown();
+      el.siteHeader.classList.remove("search-open");
+      if (el.mobileSearchToggleBtn) el.mobileSearchToggleBtn.setAttribute("aria-expanded", "false");
+      if (el.globalSearchInput) el.globalSearchInput.blur();
+      return;
+    }
+
+    // 1c. Close desktop search dropdown
+    if (el.searchResultsDropdown && !el.searchResultsDropdown.hidden) {
+      lastBackPressAt = 0;
+      closeSearchDropdown();
+      if (el.globalSearchInput) el.globalSearchInput.blur();
+      return;
+    }
+
+    // 1d. Close More / Settings popover menu
+    if (el.moreMenuPopover && !el.moreMenuPopover.hidden) {
+      lastBackPressAt = 0;
+      el.moreMenuPopover.hidden = true;
+      if (el.moreMenuBtn) el.moreMenuBtn.setAttribute("aria-expanded", "false");
+      return;
+    }
+
+    // 1e. Close Study Tools (Pomodoro / Countdown) drawer
+    if (el.toolsDrawer && !el.toolsDrawer.hidden) {
+      lastBackPressAt = 0;
+      toggleToolsDrawer(false);
+      return;
+    }
+
+    // 2. Inside nested subject detail screen: return to previous screen
+    if (currentView === "subject") {
+      lastBackPressAt = 0;
+      if (lastParentView === "timetable") {
+        showTimetable();
+      } else {
+        showDashboard();
+      }
+      return;
+    }
+
+    // 3. On any secondary bottom-nav tab (e.g. Timetable): return to Dashboard
+    if (currentView !== "dashboard") {
+      lastBackPressAt = 0;
+      showDashboard();
+      return;
+    }
+
+    // 4. Root Dashboard with no overlays open: double-back within 2 seconds to exit
+    const now = Date.now();
+    if (now - lastBackPressAt < 2000) {
+      lastBackPressAt = 0;
+      if (capApp && typeof capApp.exitApp === "function") {
+        capApp.exitApp();
+      }
+      return;
+    }
+
+    lastBackPressAt = now;
+    showToast("Press back again to exit", "info");
+  }
+
+  function cleanupHardwareBackButton() {
+    backButtonDisposed = true;
+    backButtonSetupActive = false;
+    if (backButtonListenerHandle && typeof backButtonListenerHandle.remove === "function") {
+      const handle = backButtonListenerHandle;
+      backButtonListenerHandle = null;
+      Promise.resolve(handle.remove()).catch(() => {});
+    }
+  }
+
+  function setupHardwareBackButton() {
+    const capApp = getCapacitorAppPlugin();
+    if (!capApp || typeof capApp.addListener !== "function") return;
+    if (backButtonSetupActive || backButtonListenerHandle) return;
+
+    backButtonDisposed = false;
+    backButtonSetupActive = true;
+
+    Promise.resolve(capApp.addListener("backButton", handleHardwareBackButton))
+      .then((handle) => {
+        if (backButtonDisposed) {
+          if (handle && typeof handle.remove === "function") {
+            Promise.resolve(handle.remove()).catch(() => {});
+          }
+          return;
+        }
+        backButtonListenerHandle = handle;
+      })
+      .catch((err) => {
+        backButtonSetupActive = false;
+        console.warn("Could not register Capacitor backButton listener:", err);
+      });
   }
 
   /* --------------------------------------------------------------------------
@@ -3169,6 +3320,7 @@
     updateCountdownDisplay();
     updatePomoUI();
     bindEvents();
+    setupHardwareBackButton();
     handleInitialHash();
 
     clearInterval(countdownInterval);
