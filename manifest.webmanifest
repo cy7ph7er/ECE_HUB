@@ -1,11 +1,12 @@
 {
   "name": "KTU S4 ECE Hub (2024 Scheme)",
   "short_name": "S4 ECE Hub",
+  "version": "2.0.0",
   "description": "Interactive syllabus tracker, video playlists, timetable, attendance tracker, Pomodoro timer, and cloud sync for KTU S4 ECE (2024 Scheme).",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B0F19",
-  "theme_color": "#0B0F19",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "portrait-primary",
   "icons": [
     {

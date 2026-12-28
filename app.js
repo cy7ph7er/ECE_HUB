@@ -537,7 +537,7 @@
     state.theme = valid;
     el.html.setAttribute("data-theme", valid);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", valid === "dark" ? "#070B14" : "#EDF2FA");
+    if (metaTheme) metaTheme.setAttribute("content", valid === "dark" ? "#000000" : "#EDF2FA");
     if (el.themeToggleLabel) {
       el.themeToggleLabel.textContent = valid === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
     }
@@ -2472,12 +2472,137 @@
   function bindEvents() {
     el.brandHomeBtn.addEventListener("click", () => showDashboard());
     el.backToDashboardBtn.addEventListener("click", () => showDashboard());
-    el.dockDashboardBtn.addEventListener("click", () => {
+    // Bottom dock tap + touch-slidable drag interaction
+    let suppressDockClick = false;
+    el.dockDashboardBtn.addEventListener("click", (e) => {
+      if (suppressDockClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       if (currentView !== "dashboard") showDashboard();
     });
-    el.dockTimetableBtn.addEventListener("click", () => {
+    el.dockTimetableBtn.addEventListener("click", (e) => {
+      if (suppressDockClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       if (currentView !== "timetable") showTimetable();
     });
+
+    if (el.bottomDock && el.dockLiquidThumb) {
+      let dragActive = false;
+      let dragPointerId = null;
+      let dragStartX = 0;
+      let dragStartThumbX = 0;
+      let dragCurrentX = 0;
+      let dragMaxX = 0;
+      let dragMoved = false;
+      let lastMoveX = 0;
+      let lastMoveT = 0;
+      let velocityX = 0;
+
+      const getThumbMaxX = () => {
+        const dockWidth = el.bottomDock.clientWidth;
+        const thumbWidth = el.dockLiquidThumb.offsetWidth;
+        const pad = Math.max(0, (dockWidth - thumbWidth * 2) / 2);
+        return Math.max(1, dockWidth - thumbWidth - pad * 2);
+      };
+
+      const finishDockDrag = (e, cancelled) => {
+        if (!dragActive || (e && dragPointerId !== null && e.pointerId !== dragPointerId)) return;
+        const capturedId = dragPointerId;
+        dragActive = false;
+        dragPointerId = null;
+
+        if (capturedId !== null && el.bottomDock.hasPointerCapture && el.bottomDock.hasPointerCapture(capturedId)) {
+          try { el.bottomDock.releasePointerCapture(capturedId); } catch {}
+        }
+
+        el.bottomDock.classList.remove("is-dragging");
+        el.dockLiquidThumb.classList.remove("is-dragging");
+        el.dockLiquidThumb.style.transform = "";
+
+        if (!dragMoved) return;
+
+        // Suppress synthetic trailing click after a drag so no ghost tap fires
+        suppressDockClick = true;
+        setTimeout(() => { suppressDockClick = false; }, 120);
+
+        const ratio = dragMaxX > 0 ? dragCurrentX / dragMaxX : 0;
+        let targetView = currentView === "timetable" ? "timetable" : "dashboard";
+
+        if (!cancelled) {
+          if (velocityX > 0.32) {
+            targetView = "timetable";
+          } else if (velocityX < -0.32) {
+            targetView = "dashboard";
+          } else {
+            targetView = ratio >= 0.5 ? "timetable" : "dashboard";
+          }
+        }
+
+        // Sync active tab visuals & switch view cleanly
+        if (targetView === "timetable") {
+          if (currentView !== "timetable") showTimetable();
+          else updateHeaderNavState("timetable");
+        } else {
+          if (currentView !== "dashboard") showDashboard();
+          else updateHeaderNavState("dashboard");
+        }
+      };
+
+      el.bottomDock.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        if (currentView !== "dashboard" && currentView !== "timetable") return;
+
+        dragActive = true;
+        dragPointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragMoved = false;
+        dragMaxX = getThumbMaxX();
+        dragStartThumbX = currentView === "timetable" ? dragMaxX : 0;
+        dragCurrentX = dragStartThumbX;
+        lastMoveX = e.clientX;
+        lastMoveT = performance.now();
+        velocityX = 0;
+      });
+
+      el.bottomDock.addEventListener("pointermove", (e) => {
+        if (!dragActive || e.pointerId !== dragPointerId) return;
+        const dx = e.clientX - dragStartX;
+        if (!dragMoved) {
+          if (Math.abs(dx) < 6) return;
+          dragMoved = true;
+          if (el.bottomDock.setPointerCapture) {
+            try { el.bottomDock.setPointerCapture(e.pointerId); } catch {}
+          }
+          el.bottomDock.classList.add("is-dragging");
+          el.dockLiquidThumb.classList.add("is-dragging");
+        }
+
+        e.preventDefault();
+        const now = performance.now();
+        const dt = now - lastMoveT;
+        if (dt > 0) {
+          velocityX = (e.clientX - lastMoveX) / dt;
+          lastMoveX = e.clientX;
+          lastMoveT = now;
+        }
+
+        dragCurrentX = Math.min(dragMaxX, Math.max(0, dragStartThumbX + dx));
+        el.dockLiquidThumb.style.transform = `translateX(${dragCurrentX}px)`;
+
+        // Live preview active tab highlight while crossing midpoint
+        const previewTT = dragCurrentX / dragMaxX >= 0.5;
+        el.dockDashboardBtn.classList.toggle("active", !previewTT);
+        el.dockTimetableBtn.classList.toggle("active", previewTT);
+      });
+
+      el.bottomDock.addEventListener("pointerup", (e) => finishDockDrag(e, false));
+      el.bottomDock.addEventListener("pointercancel", (e) => finishDockDrag(e, true));
+    }
     el.viewFullTimetableBtn.addEventListener("click", () => showTimetable());
     el.dashEditTimingsBtn.addEventListener("click", openTimingsModal);
     el.ttEditTimingsBtn.addEventListener("click", openTimingsModal);

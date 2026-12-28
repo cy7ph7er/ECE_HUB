@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version_name:
-        description: "App versionName (e.g. 1.0.1)"
+        description: "App versionName (e.g. 2.0.0)"
         required: false
         default: ""
         type: string
@@ -80,7 +80,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: ${{ github.event.inputs.version_name || steps.version.outputs.name || '1.0.0' }}
+          VERSION_NAME: ${{ github.event.inputs.version_name || steps.version.outputs.name || '2.0.0' }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon

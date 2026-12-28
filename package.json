@@ -1,6 +1,6 @@
 {
   "name": "ktu-s4-ece-hub",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "KTU S4 ECE Hub (2024 Scheme) — Interactive Study Hub, Timetable, Cloud Sync & Capacitor Android App",
   "scripts": {

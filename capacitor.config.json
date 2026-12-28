@@ -4,11 +4,11 @@
   "webDir": "www",
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#0B0F19"
+    "backgroundColor": "#000000"
   },
   "plugins": {
     "SplashScreen": {
-      "backgroundColor": "#0B0F19",
+      "backgroundColor": "#000000",
       "launchAutoHide": true,
       "launchShowDuration": 300,
       "showSpinner": false

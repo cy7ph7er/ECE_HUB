@@ -63,8 +63,8 @@ Open your GitHub repository → **Settings → Secrets and variables → Actions
   - Uploads **`KTU-S4-ECE-Hub-signed.apk`** as a GitHub Actions Artifact
 - To publish a **GitHub Release** with the APK attached, push a version tag:
   ```bash
-  git tag v1.0.0
-  git push origin v1.0.0
+  git tag v2.0.0
+  git push origin v2.0.0
   ```
 - You can also trigger manually via **Actions → Build Signed Android APK → Run workflow** (with optional custom `version_name`).
 
